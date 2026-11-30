@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Ayacoo\RedirectTab\Service;
 
 use Ayacoo\RedirectTab\Event\ModifyRedirectsEvent;
+use Ayacoo\RedirectTab\Repository\PageRedirectRepository;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\CMS\Core\Site\Entity\NullSite;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Redirects\Repository\Demand;
-use TYPO3\CMS\Redirects\Repository\RedirectRepository;
 
 class RedirectDemandService
 {
     public function __construct(
-        protected RedirectRepository $redirectRepository,
+        protected PageRedirectRepository $redirectRepository,
         protected EventDispatcherInterface $eventDispatcher,
         protected ?Demand $demand = null,
         protected array $data = []
