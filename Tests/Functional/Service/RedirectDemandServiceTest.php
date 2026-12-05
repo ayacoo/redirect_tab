@@ -122,6 +122,59 @@ final class RedirectDemandServiceTest extends FunctionalTestCase
         self::assertCount(2, $result);
     }
 
+    #[Test]
+    public function getRedirectsOnlyReturnsRedirectsWithExactPageTarget(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/pages.csv');
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/sys_redirect_with_similar_targets.csv');
+
+        $this->subject->setData($this->createDataForPageOne());
+        $result = $this->subject->getRedirects(1);
+
+        self::assertCount(3, $result);
+        self::assertEqualsCanonicalizing(
+            ['t3://page?uid=1', 't3://page?uid=1&L=1', 't3://page?uid=1#c5'],
+            array_column($result, 'target')
+        );
+    }
+
+    #[Test]
+    public function preparePaginationOnlyCountsRedirectsWithExactPageTarget(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/pages.csv');
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/sys_redirect_with_similar_targets.csv');
+
+        $this->subject->setData($this->createDataForPageOne());
+        $this->subject->getRedirects(1);
+        $pagination = $this->subject->preparePagination($this->subject->getDemand());
+
+        self::assertSame(1, $pagination['startRecord']);
+        self::assertSame(3, $pagination['endRecord']);
+        self::assertEquals(1, $pagination['numberOfPages']);
+    }
+
+    private function createDataForPageOne(): array
+    {
+        $mainSite = new Site('1-main', 1, [
+            'base' => 'https://example.com/',
+            'languages' => [
+                [
+                    'languageId' => 0,
+                    'base' => 'https://example.com/',
+                    'locale' => 'en-US',
+                ],
+            ],
+        ]);
+        $siteFinder = $this->createSiteFinder($mainSite);
+
+        $data = [];
+        $data['site'] = $siteFinder->getSiteByPageId(1);
+        $data['databaseRow']['sys_language_uid'] = 0;
+        $data['effectivePid'] = 1;
+
+        return $data;
+    }
+
     private function createSiteFinder(Site ...$sites): SiteFinder
     {
         $siteConfigurationMock = $this->createMock(SiteConfiguration::class);

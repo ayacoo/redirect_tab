@@ -1,7 +1,7 @@
 {
 	"name": "ayacoo/redirect-tab",
 	"type": "typo3-cms-extension",
-	"version": "4.0.5",
+	"version": "4.0.6",
 	"description": "Show TYPO3 redirects in the page properties",
 	"authors": [
 		{
@@ -12,7 +12,7 @@
 	"homepage": "https://www.ayacoo.de/",
 	"license": "GPL-2.0-or-later",
 	"require": {
-		"php": ">=8.2 < 8.6",
+		"php": ">=8.2 < 8.7",
 		"typo3/cms-core": "^13.4.24",
 		"typo3/cms-redirects": "^13.4.24"
 	},
