@@ -1,0 +1,8 @@
+"sys_redirect"
+,"uid","source_host","source_path","target","target_statuscode","force_https"
+,1,"*","/exact","t3://page?uid=1",301,1
+,2,"*","/with-parameter","t3://page?uid=1&L=1",301,1
+,3,"*","/with-fragment","t3://page?uid=1#c5",301,1
+,4,"*","/other-page-10","t3://page?uid=10",301,1
+,5,"*","/other-page-1234","t3://page?uid=1234",301,1
+,6,"*","/other-page-12-with-parameter","t3://page?uid=12&L=1",301,1
