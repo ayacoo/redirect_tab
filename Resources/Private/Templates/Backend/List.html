@@ -5,6 +5,14 @@
 
 <f:if condition="{redirects -> f:count()}">
     <f:then>
+        <f:if condition="{canEditRedirects}">
+            <div class="form-group">
+                <be:link.newRecord returnUrl="{returnUrl}" class="btn btn-default" table="sys_redirect">
+                    <core:icon identifier="actions-plus" />
+                    <f:translate key="LLL:EXT:redirects/Resources/Private/Language/locallang_module_redirect.xlf:redirect_create"/>
+                </be:link.newRecord>
+            </div>
+        </f:if>
         <div class="table-fit">
             <table class="table table-striped table-hover">
                 <thead>
