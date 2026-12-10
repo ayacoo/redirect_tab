@@ -43,13 +43,21 @@ class RedirectDemandService
                 Demand::DEFAULT_REDIRECT_TYPE,
                 ['*', $host],
                 '',
-                't3://page?uid=' . $this->data['effectivePid'],
+                $this->getPageTarget(),
             );
             $redirects = $this->redirectRepository->findRedirectsByDemand($this->demand);
         }
 
         $event = $this->eventDispatcher->dispatch(new ModifyRedirectsEvent($redirects));
         return $event->getRedirects();
+    }
+
+    /**
+     * Link to the edited page, used to filter the listed redirects and as default target for new redirects
+     */
+    public function getPageTarget(): string
+    {
+        return 't3://page?uid=' . (int)($this->data['effectivePid'] ?? 0);
     }
 
     public function preparePagination(?Demand $demand): array
