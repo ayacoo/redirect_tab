@@ -64,7 +64,7 @@ class RedirectDemandService
                 'asc',
                 ['*', $host],
                 '',
-                't3://page?uid=' . $this->data['effectivePid'],
+                $this->getPageTarget(),
                 [],
                 0,
                 null
@@ -74,6 +74,14 @@ class RedirectDemandService
 
         $event = $this->eventDispatcher->dispatch(new ModifyRedirectsEvent($redirects));
         return $event->getRedirects();
+    }
+
+    /**
+     * Link to the edited page, used to filter the listed redirects and as default target for new redirects
+     */
+    public function getPageTarget(): string
+    {
+        return 't3://page?uid=' . (int)($this->data['effectivePid'] ?? 0);
     }
 
     public function preparePagination(?Demand $demand): array

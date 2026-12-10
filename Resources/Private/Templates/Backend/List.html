@@ -7,7 +7,7 @@
     <f:then>
         <f:if condition="{canEditRedirects}">
             <div class="form-group">
-                <be:link.newRecord returnUrl="{returnUrl}" class="btn btn-default" table="sys_redirect">
+                <be:link.newRecord returnUrl="{returnUrl}" defaultValues="{newRecordDefaults}" class="btn btn-default" table="sys_redirect">
                     <core:icon identifier="actions-plus" />
                     <f:translate key="LLL:EXT:redirects/Resources/Private/Language/locallang_module_redirect.xlf:redirect_create"/>
                 </be:link.newRecord>
@@ -128,7 +128,7 @@
             <p><f:translate key="LLL:EXT:redirects/Resources/Private/Language/locallang_module_redirect.xlf:redirect_not_found.message"/></p>
             <f:if condition="{canEditRedirects}">
                 <f:then>
-                    <be:link.newRecord returnUrl="{returnUrl}" class="btn btn-primary" table="sys_redirect">
+                    <be:link.newRecord returnUrl="{returnUrl}" defaultValues="{newRecordDefaults}" class="btn btn-primary" table="sys_redirect">
                         <f:translate key="LLL:EXT:redirects/Resources/Private/Language/locallang_module_redirect.xlf:redirect_create"/>
                     </be:link.newRecord>
                 </f:then>

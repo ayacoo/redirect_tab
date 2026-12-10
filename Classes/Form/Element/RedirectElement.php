@@ -40,6 +40,11 @@ class RedirectElement extends AbstractFormElement
             'returnUrl' => $this->buildRedirectUrl((int)$currentPage),
             'recordUid' => (int)$this->data['effectivePid'],
             'defaultIntegrityStatus' => RedirectConflict::NO_CONFLICT,
+            'newRecordDefaults' => [
+                'sys_redirect' => [
+                    'target' => $redirectDemandService->getPageTarget(),
+                ],
+            ],
         ]);
 
         $result = $this->initializeResultArray();
