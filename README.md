@@ -3,6 +3,8 @@
 ## 1 Features
 
 * Show redirects of the respective page in a tab in the page properties
+* Create new redirects directly from the tab
+* New redirects are pre-filled with the current page as target
 
 ## 2 Usage
 
