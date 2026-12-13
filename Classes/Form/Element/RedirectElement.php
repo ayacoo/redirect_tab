@@ -28,20 +28,17 @@ class RedirectElement extends AbstractFormElement
         $redirectDemandService->setData($this->data ?? []);
 
         $request = $GLOBALS['TYPO3_REQUEST'];
-        $currentPage = ($request->getQueryParams()['page'] ?? $request->getParsedBody()['page'] ?? 1);
-        if ($currentPage < 1) {
-            $currentPage = 1;
-        }
+        $currentPage = max(1, (int)($request->getQueryParams()['page'] ?? $request->getParsedBody()['page'] ?? 1));
 
         $this->prepareView($request);
 
         $redirectAccess = GeneralUtility::makeInstance(RedirectAccessDisplayCondition::class);
         $this->view->assignMultiple([
             'canEditRedirects' => $redirectAccess->canEditRedirects(),
-            'redirects' => $redirectDemandService->getRedirects((int)$currentPage),
+            'redirects' => $redirectDemandService->getRedirects($currentPage),
             'demand' => $redirectDemandService->getDemand(),
             'pagination' => $redirectDemandService->preparePagination($redirectDemandService->getDemand()),
-            'returnUrl' => $this->buildRedirectUrl((int)$currentPage),
+            'returnUrl' => $this->buildRedirectUrl($currentPage),
             'recordUid' => (int)$this->data['effectivePid'],
             'defaultIntegrityStatus' => RedirectConflict::NO_CONFLICT,
             'newRecordDefaults' => [
