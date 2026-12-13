@@ -41,6 +41,14 @@ final class RedirectDemandServiceTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function getPageTargetReturnsLinkToEffectivePid(): void
+    {
+        $this->subject->setData(['effectivePid' => 42]);
+
+        self::assertSame('t3://page?uid=42', $this->subject->getPageTarget());
+    }
+
+    #[Test]
     public function getRedirectsWithNullSiteReturnsEmptyArray(): void
     {
         $site = new NullSite();
