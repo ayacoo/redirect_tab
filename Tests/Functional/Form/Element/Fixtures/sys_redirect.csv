@@ -1,0 +1,4 @@
+"sys_redirect"
+,"uid","source_host","source_path","target","target_statuscode"
+,1,"","javascript:alert(1)","t3://page?uid=1",301
+,2,"example.com","/test","t3://page?uid=1",301
