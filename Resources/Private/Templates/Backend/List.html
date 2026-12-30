@@ -56,7 +56,7 @@
 
                         <td>
                             <div class="btn-group">
-                                <f:if condition="{redirect.is_regexp} || {redirect.source_host} === '*'">
+                                <f:if condition="{redirect.is_regexp} || {redirect.source_host} === '*' || !{redirect.source_host}">
                                     <f:then>
                                         <span class="btn btn-default disabled"><core:icon identifier="empty-empty" /></span>
                                     </f:then>
