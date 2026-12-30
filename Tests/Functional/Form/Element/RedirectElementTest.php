@@ -47,6 +47,14 @@ final class RedirectElementTest extends FunctionalTestCase
         self::assertStringContainsString('href="https://example.com/test"', $html);
     }
 
+    #[Test]
+    public function renderAcceptsPageParameterBeyondTheLastPage(): void
+    {
+        $html = $this->renderElement('https://example.com/', ['page' => (string)PHP_INT_MAX]);
+
+        self::assertStringNotContainsString('data-uid=', $html);
+    }
+
     private function renderElement(string $siteBase, array $queryParams = []): string
     {
         $request = (new ServerRequest('https://example.com/typo3/record/edit'))
