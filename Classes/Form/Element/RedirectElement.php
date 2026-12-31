@@ -16,6 +16,11 @@ use TYPO3\CMS\Redirects\Utility\RedirectConflict;
 
 class RedirectElement extends AbstractFormElement
 {
+    /**
+     * Upper limit for the requested page, prevents an integer overflow when the offset of the demand is calculated
+     */
+    private const MAX_PAGE = 1000000;
+
     private StandaloneView $view;
 
     public function render(): array
@@ -24,7 +29,8 @@ class RedirectElement extends AbstractFormElement
         $redirectDemandService->setData($this->data ?? []);
 
         $request = $GLOBALS['TYPO3_REQUEST'];
-        $currentPage = max(1, (int)($request->getQueryParams()['page'] ?? $request->getParsedBody()['page'] ?? 1));
+        $currentPage = (int)($request->getQueryParams()['page'] ?? $request->getParsedBody()['page'] ?? 1);
+        $currentPage = min(max(1, $currentPage), self::MAX_PAGE);
 
         $this->prepareView();
 
